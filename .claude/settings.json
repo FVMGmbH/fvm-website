@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes serve *)",
+      "Bash(npx serve *)",
+      "Bash(python *)",
+      "Bash(node .agents/skills/impeccable/scripts/*)"
+    ]
+  }
+}

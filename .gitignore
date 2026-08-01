@@ -5,3 +5,7 @@ Thumbs.db
 # build intermediates
 assets/ordner-service-vo.mp3
 *.tmp.mp4
+
+# Claude local overrides (Repo-Permissions liegen in settings.json)
+.claude/settings.local.json
+.impeccable/
