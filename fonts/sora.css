@@ -1,0 +1,8 @@
+/* Sora (SIL OFL) — lokal gehostet, kein Google-CDN. */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./sora-latin-wght-normal.woff2') format('woff2');
+}
