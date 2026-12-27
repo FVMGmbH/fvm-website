@@ -9,3 +9,6 @@ assets/ordner-service-vo.mp3
 # Claude local overrides (Repo-Permissions liegen in settings.json)
 .claude/settings.local.json
 .impeccable/
+
+# Cloudflare
+.wrangler/

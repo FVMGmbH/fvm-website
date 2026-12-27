@@ -1,0 +1,5 @@
+https://:projekt.:konto.workers.dev/*
+  X-Robots-Tag: noindex
+
+/wp-content/*
+  Cache-Control: public, max-age=86400
