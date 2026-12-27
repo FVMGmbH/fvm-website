@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.fvm-versicherung\.de$ [NC]
+RewriteRule ^(.*)$ https://fvm-versicherung.de/$1 [R=301,L]
+# HTTPS erst einschalten, wenn das SSL-Zertifikat bei Strato aktiv ist:
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^(.*)$ https://fvm-versicherung.de/$1 [R=301,L]
+
+# Der Cookie-Banner meldet Einwilligungen an diese frühere WordPress-Adresse
+RewriteRule ^wp-json/borlabs-cookie/ /formular/ok.php [L]

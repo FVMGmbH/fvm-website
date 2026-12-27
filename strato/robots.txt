@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /formular/
+
+Sitemap: https://fvm-versicherung.de/sitemap.xml
