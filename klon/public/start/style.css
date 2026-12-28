@@ -212,3 +212,4 @@ source{display:none}.split picture{display:block}
 footer nav{align-content:start}
 @media(min-width:1001px){footer{grid-template-columns:repeat(5,auto)}}
 @media(min-width:861px) and (max-width:1000px){footer{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){footer nav:last-child{grid-column:1/-1}}
