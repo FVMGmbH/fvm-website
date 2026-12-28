@@ -1,5 +1,5 @@
-// Nimmt Kontakt- und Schadenformular entgegen und schickt sie per E-Mail. Es wird nichts gespeichert.
-const TITEL = { 1: 'Kontaktanfrage', 2: 'Schadenmeldung' };
+// Nimmt Kontakt-, Schaden- und Rückrufformular entgegen und schickt sie per E-Mail. Es wird nichts gespeichert.
+const TITEL = { 1: 'Kontaktanfrage', 2: 'Schadenmeldung', 3: 'Rückruf' };
 const ERLAUBT = ['png', 'jpg', 'jpeg', 'tif', 'tiff', 'bmp', 'zip', 'pdf', 'doc', 'docx'];
 const MAX_BYTES = 15 * 1024 * 1024;
 const MAX_DATEIEN = 30;
@@ -17,10 +17,10 @@ function textAus(titel, angaben) {
     } else if (typeof a?.label === 'string' && typeof a?.value === 'string') {
       const label = zeile(a.label, 200);
       text += `${label}: ${a.value.replace(/\r/g, '').slice(0, 10000)}\n`;
-      if (label === 'Vorname' || label === 'Nachname') name[label] ??= zeile(a.value, 60);
+      if (label === 'Vorname' || label === 'Nachname' || label === 'Name') name[label] ??= zeile(a.value, 60);
     }
   }
-  const wer = [name.Vorname, name.Nachname].filter(Boolean).join(' ');
+  const wer = [name.Vorname, name.Nachname].filter(Boolean).join(' ') || name.Name;
   return { text, betreff: wer ? `${titel}: ${wer}` : titel };
 }
 
