@@ -47,8 +47,9 @@ h1>span{display:block}
 .tag i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,var(--amber) 0 4px,var(--ink) 4.8px)}
 .tag strong{font-weight:600}.tag span{color:var(--mute)}
 .foot{position:absolute;inset:auto 24px 24px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:2}
-.call>span{font-size:16px;color:#dfe3f3}
-.big{display:block;font-size:clamp(40px,4.3vw,66px);font-weight:500;letter-spacing:-.045em;line-height:1.05;margin-bottom:14px;transition:color .25s;white-space:nowrap}.big:hover{color:var(--amber)}
+.call{padding:18px 18px 16px 20px;border-radius:28px;background:#141b3a73;border:1px solid #ffffff38;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+.zeiten{display:flex;justify-content:space-between;gap:14px;margin-bottom:16px;font-size:15px;line-height:1.35;color:#dfe3f3;white-space:nowrap}.zeiten b{display:block;font-weight:600;color:#fff}.zeiten span+span{padding-left:14px;border-left:1px solid #ffffff38;flex:1}
+.big{display:block;font-size:clamp(40px,3.5vw,54px);font-weight:500;letter-spacing:-.045em;line-height:1.05;margin-bottom:12px;transition:color .25s;white-space:nowrap}.big:hover{color:var(--amber)}
 .ways{display:flex;gap:6px}
 .ways a{display:flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:99px;font-size:15px;font-weight:500;background:#0f163440;border:1px solid #ffffff45;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .25s,color .25s}
 .ways a:hover{background:#fff;color:var(--ink)}.ways svg{width:19px;height:19px}
@@ -172,11 +173,13 @@ blockquote:first-child{padding-top:0;border:0}blockquote:last-child{padding-bott
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pause{display:none}.card.on .ring circle{animation:none}*{transition-duration:.01s!important}}
 
 @media(max-width:1180px){.card{width:84px}.card img,.card b{width:82px}.card.on{width:270px}.card div{left:90px;width:160px}.picker .pause{position:absolute;right:0;bottom:136px}.more{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1060px) and (min-width:861px){.ways svg{display:none}.ways a{padding:0 14px}.card,.card.on{width:84px}.card.on{border-color:#fff}.card b,.card.on b{width:100%;opacity:1;padding-inline:10px}.card.on img{width:110px;height:122px;transform:none;border-radius:0}.card.on div,.card.on a{visibility:hidden}}
 @media(max-width:860px) and (min-width:561px){.big4{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
 .foot{flex-direction:column;align-items:stretch;inset:auto 16px 16px;gap:20px}.cards{width:100%}.card{flex:1;width:auto;height:92px;border-radius:20px}.card.on{flex:1;width:auto;border-color:#fff}
 .card img,.card.on img{width:100%;height:100%;transform:none;border-radius:0}.card b,.card.on b{width:100%;opacity:1;padding:30px 10px 8px}.card.on div,.card.on a{visibility:hidden}
-.picker .pause{bottom:auto;top:26px}
+.call{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.zeiten{justify-content:flex-start;font-size:min(3.75vw,16px);gap:10px;margin-bottom:14px}.zeiten b{display:inline}.zeiten span+span{padding-left:10px;flex:none}
+.picker .pause{bottom:auto;top:6px}
 .nav .w{display:none}.nav{inset:14px 14px auto}.tag{display:none}
 .makler{flex-direction:column;align-items:stretch;min-height:0;padding-bottom:70px}.glas{position:relative;order:2;inset:auto;width:128%;max-width:none;margin:10px -14% 0;transform:none}
 .here{flex-direction:column;padding:0;background:var(--paper);overflow:visible;min-height:0;border-radius:0}.here>picture img{position:static;height:auto;aspect-ratio:1;border-radius:28px;object-position:84% 50%}
@@ -194,7 +197,7 @@ footer{grid-template-columns:1fr 1fr;padding-bottom:110px}
 .storm{min-height:640px;height:88svh}.acts{width:100%}.acts .btn{flex:1;padding:0 16px;white-space:nowrap}
 }
 @media(max-height:700px) and (min-width:861px){.claim{top:92px}.foot{bottom:18px}.card{height:108px}.card img{height:106px}.card div{top:10px}.card a{right:9px;bottom:9px}.big{font-size:44px;margin-bottom:8px}}
-@media(max-width:350px){.ways svg{display:none}.pill{padding:0 13px}.pill.solid{padding-right:5px}.card b,.card.on b{font-size:13px;padding-inline:7px}.claim p{font-size:15px}.picker .pause{width:36px;height:36px}}
+@media(max-width:350px){.zeiten{font-size:12px;gap:7px}.zeiten span+span{padding-left:7px}.big{font-size:12.5vw}.ways svg{display:none}.pill{padding:0 13px}.pill.solid{padding-right:5px}.card b,.card.on b{font-size:13px;padding-inline:7px}.claim p{font-size:15px}.picker .pause{width:36px;height:36px}}
 @media(max-height:800px) and (min-width:861px){.claim p{max-width:none}}
 source{display:none}.split picture{display:block}
 @media(min-width:861px){.split.um picture{order:2}}
