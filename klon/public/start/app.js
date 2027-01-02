@@ -7,11 +7,15 @@ const TEAM_AKTIV = false; /* erst einschalten, wenn das Teamfoto in index.html e
 /* Ruhige Fassung: Bilder stehen still und blenden alle 12 statt 7,5 Sekunden weich über, kein Film.
    true = gilt für alle Besucher. Zum Vergleichen ?animiert oder ?ruhig hinter die Adresse setzen */
 const RUHIGE_BILDER = true;
+/* Abschnitt "An keine Versicherung gebunden": false = Vergleich Vertreter und Makler,
+   true = frühere Fassung mit dem Glasbild. Zum Ansehen ?glasbild hinter die Adresse setzen */
+const GLASBILD = false;
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 /* Ausgeschaltete Teile werden aus der Seite entfernt, bevor sie jemand sieht */
-const an={ordner:ORDNER_SERVICE_AKTIV,portal:KUNDENPORTAL_AKTIV,team:TEAM_AKTIV};
+const an={ordner:ORDNER_SERVICE_AKTIV,portal:KUNDENPORTAL_AKTIV,team:TEAM_AKTIV,glasbild:GLASBILD||new URLSearchParams(location.search).has('glasbild')};
+if(an.glasbild)$('.wem').remove();
 for(let t;t=$('template[data-if]');){const k=t.dataset.if,ja=k[0]==='!'?!an[k.slice(1)]:an[k];ja?t.replaceWith(t.content):t.remove()}
 const themen=$('select[name=thema]');
 if(an.ordner)themen.add(new Option('Ordner-Service'),1);
@@ -61,7 +65,7 @@ live(0);label();
 /* Einblenden, Handyleiste */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 $$('.rise,.storm').forEach(e=>io.observe(e));
-const glas=$('.glas');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){glas.classList.add('in');o.disconnect()}},{threshold:.3}).observe($('.makler'));
+const glas=$('.glas');if(glas)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){glas.classList.add('in');o.disconnect()}},{threshold:.3}).observe($('.makler'));
 const bar=$('.bar');new IntersectionObserver(([e])=>{const up=!e.isIntersecting;hero.classList.toggle('away',up);bar.classList.toggle('up',up);bar.inert=!up}).observe($('.big'));
 
 /* Rückruf: geht über src/worker.js per E-Mail ans Büro, gespeichert wird nichts */

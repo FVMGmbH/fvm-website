@@ -86,6 +86,19 @@ main{overflow-x:clip}.big,.pill{word-spacing:.14em}
 /* Makler */
 .makler{position:relative;max-width:1720px;margin:0 auto;padding:clamp(120px,17vw,250px) var(--g) clamp(90px,12vw,190px);min-height:min(100vh,1000px);display:flex;align-items:center}
 .glas{position:absolute;right:-5%;top:54%;width:70%;height:auto;transform:translateY(-50%);mix-blend-mode:multiply;filter:brightness(1.07);-webkit-mask:radial-gradient(58% 62% at 52% 54%,#000 62%,transparent);mask:radial-gradient(58% 62% at 52% 54%,#000 62%,transparent)}
+.wem{max-width:1720px;margin:0 auto;padding:clamp(110px,12vw,190px) var(--g) clamp(70px,8vw,130px)}
+.wem-kopf{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,90px);align-items:end}.wem-kopf h2{max-width:11em;text-wrap:balance}
+.wem-kopf p{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:#3d445e;max-width:25em;margin-bottom:24px}
+.seiten{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(36px,4.5vw,72px)}
+.seiten article{display:flex;flex-direction:column;padding:clamp(26px,3.2vw,56px);border-radius:30px;background:#fff}
+.seiten svg{width:100%;max-width:440px;margin:0 auto clamp(30px,3.4vw,56px);overflow:visible}
+.seiten h3{font-size:clamp(27px,2.6vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.1;text-wrap:balance;max-width:12em}
+.seiten p{margin-top:16px;font-size:clamp(17px,1.25vw,20px);line-height:1.5;color:var(--mute);max-width:31em}
+.seiten .wir{background:var(--blue);color:#fff}.wir p{color:#e3e7fa}
+.seiten text{font-size:18px;font-weight:600;text-anchor:middle;fill:var(--ink);stroke:none}.seiten .w{font-size:16px;font-weight:500;text-anchor:start;fill:#8a4b00}.seiten .wir .w{fill:var(--amber)}.seiten .wir .v{fill:#fff;text-anchor:middle}
+.k{fill:#eff1f6;stroke:none}.wir .k{fill:#fff}.duenn{stroke:#b9bfd2;stroke-width:2}
+.auftrag,.spitze,.treffer{stroke:#e08a22;stroke-width:3}.wir .auftrag,.wir .spitze,.treffer{stroke:var(--amber)}.passt{fill:var(--amber);stroke:none}
+.viele path{stroke:#ffffff59;stroke-width:1.5}.viele rect{fill:#ffffff3d;stroke:none}
 .mt{position:relative;max-width:620px}
 .mt h2{font-size:clamp(38px,4.2vw,72px)}
 .mt p{margin:26px 0 32px;font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:#3d445e;max-width:23em}
@@ -166,6 +179,7 @@ blockquote:first-child{padding-top:0;border:0}blockquote:last-child{padding-bott
 
 @media(prefers-reduced-motion:no-preference){
 .js .rise{opacity:0;transform:translateY(36px)}.js .rise.in{opacity:1;transform:none;transition:opacity .9s,transform 1.2s var(--out)}
+.js .rise .treffer,.js .rise .auftrag{stroke-dasharray:1;stroke-dashoffset:1}.js .rise.in .auftrag{stroke-dashoffset:0;transition:stroke-dashoffset .8s .5s var(--io)}.js .rise.in .treffer{stroke-dashoffset:0;transition:stroke-dashoffset 1s 1.2s var(--io)}
 .js .glas{opacity:0}.js .glas.in{opacity:1;transition:opacity 1.6s}
 .storm.in img{animation:flash 1.5s .5s both}@keyframes flash{0%,18%,40%,100%{filter:none}8%{filter:brightness(1.5)}26%{filter:brightness(1.28)}}
 @supports(animation-timeline:view()){.storm img{animation:drift linear both;animation-timeline:view()}.storm.in img{animation:drift linear both,flash 1.5s .5s both;animation-timeline:view(),auto}@keyframes drift{from{transform:translateY(-10%)}to{transform:none}}}
@@ -181,6 +195,7 @@ blockquote:first-child{padding-top:0;border:0}blockquote:last-child{padding-bott
 .call{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.zeiten{justify-content:flex-start;font-size:min(3.75vw,16px);gap:10px;margin-bottom:14px}.zeiten b{display:inline}.zeiten span+span{padding-left:10px;flex:none}
 .picker .pause{bottom:auto;top:6px}
 .nav .w{display:none}.nav{inset:14px 14px auto}.tag{display:none}
+.wem-kopf,.seiten{grid-template-columns:1fr}.seiten svg{max-width:340px}
 .makler{flex-direction:column;align-items:stretch;min-height:0;padding-bottom:70px}.glas{position:relative;order:2;inset:auto;width:128%;max-width:none;margin:10px -14% 0;transform:none}
 .here{flex-direction:column;padding:0;background:var(--paper);overflow:visible;min-height:0;border-radius:0}.here>picture img{position:static;height:auto;aspect-ratio:1;border-radius:28px;object-position:84% 50%}
 form{width:calc(100% - 20px);margin:-44px auto 0;padding:26px 20px;box-shadow:0 20px 60px #080c2026;scroll-margin:20px}form h2{font-size:33px}.notch.low{display:none}
@@ -191,7 +206,7 @@ footer{grid-template-columns:1fr 1fr;padding-bottom:110px}
 @media(max-width:560px){
 .hero{padding:8px}.frame{border-radius:30px;border-width:4px}.notch{width:206px;height:62px}.notch img{width:98px}.scenes:after{background:linear-gradient(#0a0f2485,#0a0f2433 45%,#0a0f2410 55%,#0a0f24d9 78%)}
 .nav{top:74px;justify-content:center;gap:8px}.pill{height:44px;font-size:15px;padding:0 16px}.pill i{width:33px;height:33px}
-.claim{top:142px}h1{font-size:min(9.2vw,7.5vh)}.claim{inset-inline:6px}.mt h2{font-size:min(9.3vw,38px)}.leist h2{font-size:min(10.4vw,42px)}.scene{background:#0a0f24}.scene img,.scene video{-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.claim p{font-size:16px;max-width:19em}
+.claim{top:142px}h1{font-size:min(9.2vw,7.5vh)}.claim{inset-inline:6px}.mt h2,.wem h2{font-size:min(9.3vw,38px)}.leist h2{font-size:min(10.4vw,42px)}.scene{background:#0a0f24}.scene img,.scene video{-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.claim p{font-size:16px;max-width:19em}
 .big{font-size:min(14vw,58px);margin-bottom:12px}.ways a{flex:1;justify-content:center;padding:0 8px;font-size:14px}
 .big4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);gap:10px;scrollbar-width:none}.big4 li{flex:0 0 76%;scroll-snap-align:start}.more{gap:8px;margin-top:10px}.more a{min-height:64px;padding:0 13px;font-size:16px}.more li{min-width:0}.two{grid-template-columns:1fr;gap:0}footer{grid-template-columns:1fr 1.45fr;gap:26px 14px;font-size:15px}
 .storm{min-height:640px;height:88svh}.acts{width:100%}.acts .btn{flex:1;padding:0 16px;white-space:nowrap}

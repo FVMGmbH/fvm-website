@@ -70,10 +70,29 @@
 </header>
 
 <main>
+<section class="wem" id="makler">
+  <div class="wem-kopf rise"><h2>An keine Versicherung gebunden.</h2><div><p>Beraten müssen dich Vertreter und Makler beide sorgfältig. Der Unterschied ist, wer den Auftrag gibt.</p><a class="btn" href="#rueckruf" data-t="Verträge prüfen">Verträge prüfen lassen</a></div></div>
+  <div class="seiten rise">
+    <article>
+      <svg viewBox="0 0 400 300" aria-hidden="true"><path class="auftrag" pathLength="1" d="M200 54V124"/><path class="spitze" d="M193 116L200 124L207 116"/><path class="duenn" d="M200 172V244"/>
+        <rect class="k" x="110" y="8" width="180" height="46" rx="23"/><text x="200" y="37">Eine Versicherung</text><rect class="k" x="140" y="128" width="120" height="46" rx="23"/><text x="200" y="157">Vertreter</text><rect class="k" x="166" y="246" width="68" height="46" rx="23"/><text x="200" y="275">Du</text><text class="w" x="216" y="96">Auftrag</text></svg>
+      <h3>Der Vertreter arbeitet für die Versicherung.</h3>
+      <p>Ein Ausschließlichkeitsvertreter ist an eine Gesellschaft gebunden und bietet in der Regel nur deren Produkte an. Willst du zu einer anderen, brauchst du meist auch einen neuen Ansprechpartner.</p>
+    </article>
+    <article class="wir">
+      <svg viewBox="0 0 400 300" aria-hidden="true"><text class="w v" x="200" y="8">Viele Versicherungen</text><g class="viele"><path d="M200 128C200 84 20 92 20 52"/><path d="M200 128C200 84 56 92 56 52"/><path d="M200 128C200 84 92 92 92 52"/><path d="M200 128C200 84 128 92 128 52"/><path d="M200 128C200 84 164 92 164 52"/><path d="M200 128C200 84 200 92 200 52"/><path d="M200 128C200 84 236 92 236 52"/><path d="M200 128C200 84 308 92 308 52"/><path d="M200 128C200 84 344 92 344 52"/><path d="M200 128C200 84 380 92 380 52"/><rect x="9" y="22" width="22" height="30" rx="7"/><rect x="45" y="22" width="22" height="30" rx="7"/><rect x="81" y="22" width="22" height="30" rx="7"/><rect x="117" y="22" width="22" height="30" rx="7"/><rect x="153" y="22" width="22" height="30" rx="7"/><rect x="189" y="22" width="22" height="30" rx="7"/><rect x="225" y="22" width="22" height="30" rx="7"/><rect x="297" y="22" width="22" height="30" rx="7"/><rect x="333" y="22" width="22" height="30" rx="7"/><rect x="369" y="22" width="22" height="30" rx="7"/></g><path class="treffer" pathLength="1" d="M200 128C200 84 272 92 272 52"/><rect class="passt" x="261" y="22" width="22" height="30" rx="7"/><path class="auftrag" pathLength="1" d="M200 246V178"/><path class="spitze" d="M193 186L200 178L207 186"/>
+        <rect class="k" x="150" y="128" width="100" height="46" rx="23"/><text x="200" y="157">FVM</text><rect class="k" x="166" y="246" width="68" height="46" rx="23"/><text x="200" y="275">Du</text><text class="w" x="216" y="216">Auftrag</text></svg>
+      <h3>Der Makler arbeitet für&nbsp;dich.</h3>
+      <p>Wir vergleichen viele Gesellschaften und suchen heraus, was zu dir passt. Wechselst du die Versicherung, bleiben wir trotzdem dein Ansprechpartner.</p>
+    </article>
+  </div>
+</section>
+<template data-if="glasbild">
 <section class="makler" id="makler">
   <picture><source media="(max-width:560px)" srcset="start/assets/glas-m.webp"><img class="glas" src="start/assets/glas.webp" alt="" width="2200" height="1228" loading="lazy"></picture>
   <div class="mt rise"><h2>An keine Versicherung gebunden.</h2><p>Wir arbeiten unabhängig und vergleichen den Markt für dich. Denn du bist unser Kunde, nicht die Versicherung.</p><a class="btn" href="#rueckruf" data-t="Verträge prüfen">Verträge prüfen lassen</a></div>
 </section>
+</template>
 
 <template data-if="ordner">
 <section class="split" id="ordner-service">
