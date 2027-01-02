@@ -4,6 +4,9 @@
 const ORDNER_SERVICE_AKTIV = false;
 const KUNDENPORTAL_AKTIV = false;
 const TEAM_AKTIV = false; /* erst einschalten, wenn das Teamfoto in index.html eingesetzt ist */
+/* Ruhige Fassung: Bilder stehen still und blenden alle 12 statt 7,5 Sekunden weich über, kein Film.
+   Zum Vergleichen mit ?ruhig hinter der Adresse aufrufen. true = gilt für alle Besucher */
+const RUHIGE_BILDER = false;
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
@@ -14,6 +17,8 @@ const themen=$('select[name=thema]');
 if(an.ordner)themen.add(new Option('Ordner-Service'),1);
 if(an.portal)themen.add(new Option('Kundenportal'),an.ordner?2:1);
 document.documentElement.classList.toggle('mitplus',an.ordner||an.portal);
+const ruhig=RUHIGE_BILDER||new URLSearchParams(location.search).has('ruhig');
+document.documentElement.classList.toggle('ruhig',ruhig);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('.hero'),frame=$('.frame');
 const scenes=$$('.scene'),words=$$('.swap b'),cards=$$('.card'),glow=$$('.glow img'),tag=$('.tag'),film=$('video');
 const tags=[['Wohngebäude','und Hausrat'],['Kfz','für jede Strecke'],['Familie','von Anfang an'],['Gewerbe','aus einer Hand']];
@@ -25,9 +30,9 @@ let now=0,run=0;
 function place(){const s=scenes[now],W=frame.clientWidth,H=frame.clientHeight,B=H*s.dataset.h,w=Math.max(W,B*1.7917),h=w/1.7917;
   tag.style.left=(W-w)/2+w*s.dataset.x+'px';tag.style.top=(B-h)/2+h*s.dataset.y+'px'}
 function label(){tag.getAnimations().forEach(a=>a.cancel());$('strong',tag).textContent=tags[now][0];$('span',tag).textContent=tags[now][1];place();
-  tag.animate([{opacity:0,transform:'translate(-50%,14px) scale(.9)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:calm?1:700,delay:calm?0:900,easing:O,fill:'both'})}
+  tag.animate([{opacity:0,transform:ruhig?'translate(-50%,0)':'translate(-50%,14px) scale(.9)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:calm?1:700,delay:calm?0:900,easing:O,fill:'both'})}
 function live(i){const m=$('img',scenes[i]);m.getAnimations().forEach(a=>a.cancel());
-  if(calm)return;
+  if(calm||ruhig)return;
   m.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:9000,easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
   if(!i&&matchMedia('(min-width:861px) and (min-height:501px)').matches){if(!film.src)film.src=film.dataset.src;film.currentTime=0;film.play().then(()=>film.classList.add('ready')).catch(()=>{})}}
 
@@ -36,9 +41,11 @@ function show(i){if(i===now)return;const id=++run,old=now;now=i;
   const f=frame.getBoundingClientRect(),c=$('img',cards[i]).getBoundingClientRect(),n=scenes[i];
   scenes.forEach((s,k)=>{s.classList.toggle('on',k===i||k===old);s.style.zIndex=k===i?2:k===old?1:0});
   if(!calm){n.getAnimations().forEach(a=>a.cancel());
-    n.animate([{clipPath:`inset(${c.top-f.top}px ${f.right-c.right}px ${f.bottom-c.bottom}px ${c.left-f.left}px round 22px)`},{clipPath:'inset(0px 0px 0px 0px round 28px)'}],{duration:1150,easing:E})
+    n.animate(ruhig?[{opacity:0},{opacity:1}]:[{clipPath:`inset(${c.top-f.top}px ${f.right-c.right}px ${f.bottom-c.bottom}px ${c.left-f.left}px round 22px)`},{clipPath:'inset(0px 0px 0px 0px round 28px)'}],{duration:ruhig?1400:1150,easing:ruhig?'ease-in-out':E})
      .finished.then(()=>{if(id===run)scenes.forEach((s,k)=>s.classList.toggle('on',k===i))}).catch(()=>{});
     words.forEach((w,k)=>{w.getAnimations().forEach(a=>a.cancel());
+      if(ruhig){if(k===old)w.animate([{transform:'none',opacity:1},{transform:'none',opacity:0}],{duration:500});
+        if(k===i)w.animate([{opacity:0},{opacity:1}],{duration:900,delay:500,fill:'backwards'});return}
       if(k===old)w.animate([{transform:'none',opacity:1},{transform:'translateY(-125%)',opacity:0}],{duration:600,easing:E});
       if(k===i)w.animate([{transform:'translateY(125%)'},{transform:'none'}],{duration:1100,delay:180,easing:O,fill:'backwards'})})}
   else scenes[old].classList.remove('on');
@@ -48,7 +55,7 @@ cards.forEach((c,i)=>{$('button',c).addEventListener('click',()=>show(i));
   $('.ring circle',c).addEventListener('animationend',()=>{if(i===now)show((i+1)%cards.length)})});
 $('.pause').addEventListener('click',e=>{const s=hero.classList.toggle('stopped');e.currentTarget.setAttribute('aria-label',s?'Bildwechsel fortsetzen':'Bildwechsel anhalten');s?film.pause():now||live(0)});
 addEventListener('resize',()=>{fit();place()});
-if(!calm)frame.animate([{clipPath:'inset(16% 22% round 34px)'},{clipPath:'inset(0% 0% round 34px)'}],{duration:1500,easing:O});
+if(!calm&&!ruhig)frame.animate([{clipPath:'inset(16% 22% round 34px)'},{clipPath:'inset(0% 0% round 34px)'}],{duration:1500,easing:O});
 live(0);label();
 
 /* Einblenden, Handyleiste */

@@ -77,6 +77,8 @@ h1>span{display:block}
 .card.on .ring circle{animation:ring 7.5s linear forwards}
 .stopped .ring circle,.away .ring circle{animation-play-state:paused!important}
 @keyframes ring{to{stroke-dashoffset:0}}
+.ruhig .card.on .ring circle{animation-duration:12s}
+.ruhig .storm img{animation:none!important}
 
 main{overflow-x:clip}.big,.pill{word-spacing:.14em}
 
