@@ -13,5 +13,13 @@
   "vars": {
     "EMPFAENGER": "kunden@fvm-makler.de",
     "ABSENDER": "website@fvm-versicherung.de"
+  },
+  // Vorschauen je Branch: Formulare senden auch dort echte Mails
+  "previews": {
+    "send_email": [{ "name": "EMAIL", "destination_address": "kunden@fvm-makler.de" }],
+    "vars": {
+      "EMPFAENGER": "kunden@fvm-makler.de",
+      "ABSENDER": "website@fvm-versicherung.de"
+    }
   }
 }
