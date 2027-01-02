@@ -5,8 +5,8 @@ const ORDNER_SERVICE_AKTIV = false;
 const KUNDENPORTAL_AKTIV = false;
 const TEAM_AKTIV = false; /* erst einschalten, wenn das Teamfoto in index.html eingesetzt ist */
 /* Ruhige Fassung: Bilder stehen still und blenden alle 12 statt 7,5 Sekunden weich über, kein Film.
-   Zum Vergleichen mit ?ruhig hinter der Adresse aufrufen. true = gilt für alle Besucher */
-const RUHIGE_BILDER = false;
+   true = gilt für alle Besucher. Zum Vergleichen ?animiert oder ?ruhig hinter die Adresse setzen */
+const RUHIGE_BILDER = true;
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
@@ -17,7 +17,7 @@ const themen=$('select[name=thema]');
 if(an.ordner)themen.add(new Option('Ordner-Service'),1);
 if(an.portal)themen.add(new Option('Kundenportal'),an.ordner?2:1);
 document.documentElement.classList.toggle('mitplus',an.ordner||an.portal);
-const ruhig=RUHIGE_BILDER||new URLSearchParams(location.search).has('ruhig');
+const wahl=new URLSearchParams(location.search),ruhig=wahl.has('animiert')?false:wahl.has('ruhig')||RUHIGE_BILDER;
 document.documentElement.classList.toggle('ruhig',ruhig);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('.hero'),frame=$('.frame');
 const scenes=$$('.scene'),words=$$('.swap b'),cards=$$('.card'),glow=$$('.glow img'),tag=$('.tag'),film=$('video');
